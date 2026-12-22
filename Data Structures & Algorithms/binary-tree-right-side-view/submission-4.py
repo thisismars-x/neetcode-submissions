@@ -1,0 +1,29 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def rightSideView(self, root: Optional[TreeNode]) -> List[int]:
+        if not root: return []
+
+        from collections import deque
+        res = []
+
+        d = deque((root,))
+
+        while d:
+            l = len(d)
+            tmp = []
+
+            for _ in range(l):
+                node = d.popleft()
+                tmp.append(node.val)
+                if node.left: d.append(node.left)
+                if node.right: d.append(node.right)
+
+            res.append(tmp[-1])
+
+        return res
